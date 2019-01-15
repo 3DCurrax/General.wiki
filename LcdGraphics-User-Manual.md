@@ -2,10 +2,12 @@
 
 The LcdGraphics program runs on the Tinker Board and is used to test the lcd.
 
-   1. LcdGRaphics is a command line executive program that runs under linux on the tinkerboard.
+   1. LcdGraphics is a command line executive program that runs under linux on the tinkerboard.
    2. It writes test patterns to the lcd.
    3. It writes test .png files to the lcd.
    4. It displays latencies.
+   5. It displays the SDL2 graphics GPU and OpenGLES configuration.
+
 
       
 # User Manual
