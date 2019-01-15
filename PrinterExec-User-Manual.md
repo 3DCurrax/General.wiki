@@ -1,12 +1,12 @@
-# Dev_Printer
-### PrinterExec program development, C++, vstudio, linux
+# PrinterExec
 
 The PrinterExec program runs on the Tinker Board and is used to run print jobs.
 
    1. PrinterExec is a command line executive program that runs under linux on the tinkerboard.
    2. It communicates with the Feynman board via two usb serial channels: ttyACM0 for gcodes and ttyACM1 for messages.
-   2. It executes print jobs that are defined by zip files that contain a gcode file and a set of .png slicer files
-   4. It can also execute print jobs for standalone gcode files, with out the .png slicer files.
+   3. It writes slice .png files to the lcd.
+   4. It executes print jobs that are defined by zip files that contain a gcode file and a set of .png slicer files
+   5. It can also execute print jobs for standalone gcode files, with out the .png slicer files.
       
 # User Manual
 ## TinkerBoard Program Directory Structure
