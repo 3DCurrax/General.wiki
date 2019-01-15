@@ -1,29 +1,13 @@
 # Dev_Printer
 ### PrinterExec program development, C++, vstudio, linux
 
-This is a repo for the development of the PrinterExec program. The PrinterExec program runs on the Tinker Board and is
-used to run print jobs.
+The PrinterExec program runs on the Tinker Board and is used to run print jobs.
+
    1. PrinterExec is a command line executive program that runs under linux on the tinkerboard.
    2. It communicates with the Feynman board via two usb serial channels: ttyACM0 for gcodes and ttyACM1 for messages.
    2. It executes print jobs that are defined by zip files that contain a gcode file and a set of .png slicer files
    4. It can also execute print jobs for standalone gcode files, with out the .png slicer files.
       
-This program is written for Linux in Visual Studio. The use of Visual Studio provides for the software development to be done on a Windows laptop, while the program executes on the Linux ARM tinkerboard. Realtime functionality is provided by the RisLib realtime infrastucture library. Graphics functionality is provided by the SDL2 and SDL2image libraries.
-
-## Solution Projects
-``` markdown
-CommonLib        -- common library -- byte content messages and settings 
-FComm            -- Test program for the Feynman message channel
-GPIO             -- GPIO test program.
-LcdGraphics      -- Graphics test program. It writes to the screen and loads .png images
-LogThread        -- Log file thread test program.
-PipeClient       -- Named pipe client test program.
-PipeTest         -- Named pipe general test program.
-PrinterExec      -- This is the main program.
-Session          -- Test program for file manager operations.
-Test             -- general test project.
-```
- 
 # User Manual
 ## TinkerBoard Program Directory Structure
 PrinterExec runs print jobs on the tinkerboard. The print jobs are defined by .zip files that contain a .gcode file and a set of .prn image files. Print jobs can also be defined by standalone .gcode files. PrinterExec writes to a log file: EventLog.txt. Here are the relevant directories on the tinkerboard.
@@ -74,9 +58,6 @@ a              -- abort a running script
 s              -- suspend a running script (at the next <Mark> gcode command
 r              -- resume a suspended script
 
-o              -- disable console prints
-p              -- enable console prints
-
 0              -- console prints don't show status
 1              -- console prints show sent gcodes and received responses
 2              -- console prints show gcode and slice counts and various state information
@@ -95,47 +76,47 @@ Program events are logged to /opt/cprint/log/WorkLog.txt. Currently the log file
 
 Different program status information can be displayed by console status prints.
 
-F1 selects showing gcodes that are sent to the Feynman and responses that are received from the Feynman.
+"0" turns off console status prints so that commands can be entered.
 
-F2 selects showing various status information periodicaly.
+"1" selects showing gcodes that are sent to the Feynman and responses that are received from the Feynman.
 
-Here's a snapshot when a script is not running.
+"2" selects showing various status information periodicaly.
+
+Here's a snapshot when a script is running, for "1"
+
+>>>> M105
+<<<< ok T:-15.00 /0.00 B:-35.00 /0.00 @:0 B@:0
+>>>> M400
+<<<< ok
+INFO  ********** Layer 1 ************
+TEST  0000
+SLICE ./work/Test2560_some0001.png
+doVideoDraw1 ./work/Test2560_some0001.png
+0LoadTexture 2560 1440
+Latency  0.305
+>>>> G4 P200
+<<<< ok
+>>>> M453
+nak  LED driver enabled.
+<<<< ok
+PWM 0800
+STATE3  0301
+
+Here's a snapshot when a script is running, for "2"
 
 ``` markdown
-Status 1361 $   582   748 $ stopped
-Status 1362 $   582   748 $ stopped
-Status 1363 $   582   748 $ stopped
-Status 1364 $   582   748 $ stopped
-Status 1365 $   582   748 $ stopped
-Status 1366 $   582   748 $ stopped
-Status 1367 $   582   748 $ stopped
-Status 1368 $   582   748 $ stopped
-Status 1369 $   582   748 $ stopped
-```
-Each row shows the following columns:
-1. Label.
-2. Count that increments with each status update.
-3. Number of transmitted gcodes.
-4. Number of received gcode responses.
-5. Current script state.
-
-Here's a snapshot when a script is running.
-
-``` markdown
-Status   53 00:00:32 $   148   190 $ running    0 none
-Status   54 00:00:33 $   155   199 $ running    0 none
-Status   55 00:00:34 $   157   202 $ running    0 none
-Status   56 00:00:35 $   162   208 $ running    0 none
-Status   57 00:00:36 $   167   214 $ running    0 none
-Status   58 00:00:37 $   169   217 $ running    0 none
-Status   59 00:00:38 $   176   226 $ running    0 none
-Status   60 00:00:39 $   181   232 $ running    0 none
-Status   61 00:00:40 $   183   235 $ running    0 none
-Status   62 00:00:41 $   190   244 $ running    0 none
-Status   63 00:00:42 $   193   247 $ running    0 none
-Status   64 00:00:43 $   197   253 $ running    0 none
-Status   65 00:00:44 $   204   262 $ running    0 none
-Status   66 00:00:45 $   206   264 $ running    0 none
+Status  117 00:00:16 $    61    89    9 $ running,gcode
+Status  118 00:00:17 $    65    95    9 $ running,gcode
+Status  119 00:00:18 $    68    98   10 $ running,gcode
+Status  120 00:00:19 $    72   104   10 $ running,gcode
+Status  121 00:00:20 $    75   107   11 $ running,gcode
+Status  122 00:00:21 $    79   113   11 $ running,gcode
+Status  123 00:00:22 $    82   116   12 $ running,gcode
+Status  124 00:00:23 $    86   122   12 $ running,gcode
+Status  125 00:00:24 $    88   125   13 $ running,slice
+Status  126 00:00:25 $    93   131   13 $ running,gcode
+Status  127 00:00:26 $    96   134   14 $ running,gcode
+Status  128 00:00:27 $   100   140   14 $ running,gcode
 ```
 Each row shows the following columns:
 1. Label.
@@ -143,11 +124,8 @@ Each row shows the following columns:
 3. Run time for the current script.
 4. Number of transmitted gcodes.
 5. Number of received gcode responses.
-6. Current script state.
-7. Current slice count.
-8. Current script sub state.
-
-
+6. Number of slices displayed.
+7. Current script state.
 
 ## Named Pipe Interface
 
