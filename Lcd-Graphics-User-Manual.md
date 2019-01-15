@@ -20,9 +20,9 @@ Here are the relevant directories on the tinkerboard.
 ## Running the program
 ``` markdown
 1. Log onto the tinkerboard via ssh     -- openssh on windows is good, putty is bad
-3. cd /opt/cprint                       -- this brings you to /opt/cprint
-4. ./lcd.sh                              -- this runs /opt/cprint/bin/PrinterExec
-5. Enter commands
+2. cd /opt/cprint                       -- this brings you to /opt/cprint
+3. ./lcd.sh                             -- this runs /opt/cprint/bin/PrinterExec
+4. Enter commands
 ```
   
 ## Program User Commands
@@ -31,7 +31,7 @@ Commands are typed into the program command line and followed by pressing enter.
 ``` markdown
 d1 #n    -- draw a .png test checkboard file on the lcd. n=0,1 for Image1920_0.png or Image1920_1.png
 d2 #n    -- draw a red square on the lcd. n=0 left square, n=1 right square
-d3 #n    -- draw a checkerboard pattern on the lcd. n=1 for normal, n=1 for inverted
+d3 #n    -- draw a checkerboard pattern on the lcd. n=0 for normal, n=1 for inverted
 
 tp 1     -- periodically draw a .png test checkboard .png file on the lcd
 tp 2     -- periodically draw a square on the lcd, alternating left,right
