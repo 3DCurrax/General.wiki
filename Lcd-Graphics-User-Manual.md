@@ -29,7 +29,7 @@ Here are the relevant directories on the tinkerboard.
 Commands are typed into the program command line and followed by pressing enter. They have a format of "cmd arg1 arg2 ..." where the arguments are separated by white space.
 
 ``` markdown
-d1 #n    -- draw a .png test checkboard file on the lcd. n=0,1 for Image1920_0.png or Image1920_1.png
+d1 #n    -- draw a .png test checkboard file on the lcd. n=0 for Image_0.png,n=1 for Image_1.png
 d2 #n    -- draw a red square on the lcd. n=0 left square, n=1 right square
 d3 #n    -- draw a checkerboard pattern on the lcd. n=0 for normal, n=1 for inverted
 
