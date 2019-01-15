@@ -60,7 +60,7 @@ r              -- resume a suspended script
 
 0              -- console prints don't show status
 1              -- console prints show sent gcodes and received responses
-2              -- console prints show periodic gcode and slice counts and various state information
+2              -- console prints show periodic gcode and slice counts and script state
 
 ```
 
@@ -136,11 +136,11 @@ Here are the named pipes:
 ``` markdown
 /opt/cprint/fifos/printer_exec_command_input_fifo      -- PrinterExec reads command strings from this named pipe.
 /opt/cprint/fifos/printer_exec_response_output_fifo    -- PrinterExec writes response strings to this named pipe.
-/opt/cprint/fifos/printer_status_output_fifo           -- PrinterExec writes periodic status strings to this names pipe.
+/opt/cprint/fifos/printer_status_output_fifo           -- PrinterExec writes periodic status strings to this named pipe.
 ```
 
 ### Commands and Responses
-PrinterExec reads commands that are written to the command fifo. It executes the commands and writes responses to the response fifo. The commands and responses are strings that are terminated with a newline (\n,10). Command strings are in a command line format "command argument1 argument2 argumant3 ..." where terms are separated by nullspace. Response strings are of the form "ack/nak MESSAGE".
+PrinterExec reads commands that are written to the command fifo. It executes the commands and writes responses to the response fifo. The commands and responses are strings that are terminated with a newline (\n,10). Command strings are in a command line format "command argument1 argument2 argumant3 ..." where terms are separated by null space. Response strings are of the form "ack/nak MESSAGE".
 
 The __runzip__ command runs a script from a zip file. An __ack__ response is sent when the script starts and another __ack__ response is sent when the script completes. If there is an error in the command then a __nak__ response is sent.
 
@@ -159,11 +159,11 @@ command:   "rungcode MyFile.gcode"
 response:  "ack SCRIPT RUNNING"
 response:  "done SCRIPT COMPLETED"
 ```
-The __sendgcode__ command directly send a gcode to the Feynman. An __ack__ response is sent when the gcode is sent.
+The __sendgcode__ command directly send a gcode to the Feynman. The Feynman response to the gcode is sent.
 
 ``` markdown
 command:   "sendgcode M105"
-command:   "ack"
+response:   "ok T:-15.00 /0.00 B:-35.00 /0.00 @:0 B@:0"
 ```
 
 The __abort__ command aborts a running script.
