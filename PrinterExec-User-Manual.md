@@ -163,7 +163,7 @@ The __sendgcode__ command directly send a gcode to the Feynman. The Feynman resp
 
 ``` markdown
 command:   "sendgcode M105"
-response:   "ok T:-15.00 /0.00 B:-35.00 /0.00 @:0 B@:0"
+response:  "ok T:-15.00 /0.00 B:-35.00 /0.00 @:0 B@:0"
 ```
 
 The __abort__ command aborts a running script.
