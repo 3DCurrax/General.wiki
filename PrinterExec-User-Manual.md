@@ -55,7 +55,7 @@ help           -- show help
 e              -- exit the program
 
 a              -- abort a running script
-s              -- suspend a running script (at the next <Mark> gcode command
+s              -- suspend a running script (at the next <Test> gcode command)
 r              -- resume a suspended script
 
 0              -- console prints don't show status
@@ -148,7 +148,7 @@ command:   "runzip MyFile.zip"
 response:  "ack SCRIPT RUNNING"
 response:  "done SCRIPT COMPLETED"
 
-command:   "send runzip Test101.zip22"
+command:   "runzip Test101.zip22"
 response:  "nak ERROR Zip File does not exist ./zip/Test101.zip22"
 ```
 The __rungcode__ command runs a script from a gcode file. An __ack__ response is sent when the script starts and another __ack__ response is sent when the script completes. If there is an error in the command then a __nak__ response is sent.
@@ -165,26 +165,51 @@ command:   "sendgcode M105"
 command:   "ack"
 ```
 
+The __abort__ command aborts a running script.
+
+``` markdown
+command:   "abort"
+command:   "ack SCRIPT ABORTING"
+command:   "done SCRIPT COMPLETED"
+```
+
+The __suspend__ command suspends a running script at the next <Test> gcode.
+
+``` markdown
+command:   "suspend"
+command:   "ack SCRIPT SUSPENDING"
+command:   "done SCRIPT SUSPENDED"
+```
+
+The __resume__ command resumes a suspended script.
+
+``` markdown
+command:   "suspend"
+command:   "ack SCRIPT RESUMING"
+command:   "done SCRIPT RESUMED"
+```
+
 ### Periodic Status
 PrinterExec periodically sends a status string that contains name value pairs of various program status variables. The string contains a concatenation of name value pairs that are enclosed in braces and succeeded by commas. The string is terminated with a newline (\n,10).
 
 The status string has the form "{name1:value1},{name2:value2},...{namen:valuen}\n".
 
 Here's an example:
-{Count:269},{State:"running"},{SubState:"none"},{GCodeTxCount:267},{GCodeRxCount:343},{SliceCount:0},{RunTime:"00:01:00"}
+{Count:30},{RunTime:"00:00:05"},{GCodeTxCount:23},{GCodeRxCount:41},{SliceCount:3},{RunState:"running"},{FinishState:"none"},{FeynmanState:"gcode"},{PrintState1:101},{PrintState2:201},{PrintState3:301}
 
 The available name value pairs are:
 
 ``` markdown
-{Count:int}          -- Count that increments with each status update.
-{State:"string"}     -- Current script state:none,running,paused,stopped,aborted 
-{SubState:"string"}  -- Current script sub state.
-{Cycle:"string"}     -- Current script cycle.
-{Layer:"string"}     -- Current script layer.
-{Phase:"string"}     -- Current script phase.
-{GCodeTxCount:int}   -- Number of transmitted gcodes.
-{GCodeRxCount:int}   -- Number of received gcode responses.
-{SliceCount:int}     -- Current slice count.
-{RunTime:"string"}   -- Run time for the current script. HH:MM:SS.
+{Count:int}             -- Count that increments with each status update.
+{RunTime:"string"}      -- Run time for the current script. HH:MM:SS.
+{GCodeTxCount:int}      -- Number of transmitted gcodes.
+{GCodeRxCount:int}      -- Number of received gcode responses.
+{SliceCount:int}        -- Number of slices displayed on the lcd.
+{RunState:"string"}     -- Script run state:none,running,suspended 
+{FinishState:"string"}  -- Script finish state:done,aborted,error 
+{FeynmanState:"string"} -- Feynman state: none,gcode
+{PrintState1:int}       -- Script state1 (from <State1> #x gcode): -1,0,1,2...
+{PrintState2:int}       -- Script state2 (from <State2> #x gcode): -1,0,1,2...
+{PrintState3:int}       -- Script state3 (from <State3> #x gcode): -1,0,1,2...
 ```
 
