@@ -10,7 +10,7 @@ The PrinterExec program runs on the Tinker Board and is used to run print jobs.
       
 # User Manual
 ## TinkerBoard Program Directory Structure
-PrinterExec runs print jobs on the tinkerboard. The print jobs are defined by .zip files that contain a .gcode file and a set of .prn image files. Print jobs can also be defined by standalone .gcode files. PrinterExec writes to a log file: EventLog.txt. Here are the relevant directories on the tinkerboard.
+PrinterExec runs print jobs on the tinkerboard. The print jobs are defined by .zip files that contain a .gcode file and a set of .prn image files. Print jobs can also be defined by standalone .gcode files. PrinterExec writes to a log file: WorkLog.txt. Here are the relevant directories on the tinkerboard.
 
 ``` markdown
 /opt/cprint         -- main program directory
@@ -20,7 +20,7 @@ PrinterExec runs print jobs on the tinkerboard. The print jobs are defined by .z
 /opt/cprint/log     -- log files: WorkLog.txt, ProgramLog.txt
 /opt/cprint/files   -- settings files: ProgramParms.txt
 /opt/cprint/fifos   -- named pipes for chromium 
-/opt/cprint/bin     -- executable files: PrinterExec.out
+/opt/cprint/bin     -- executable files: PrinterExec, LcdGraphics
 ```
 ## Running the program
 PrinterExec can run a print job in two different ways:
@@ -33,7 +33,7 @@ From a laptop: Using scp, copy .zip files that contain print jobs to /opt/cprint
 1. Copy the files to the tinkerboard    -- winscp on windows is good
 2. Log onto the tinkerboard via ssh     -- openssh on windows is good, putty is bad
 3. cd /opt/cprint                       -- this brings you to /opt/cprint
-4. ./go.sh                              -- this runs /opt/cprint/bin/PrinterExec.out
+4. ./go.sh                              -- this runs /opt/cprint/bin/PrinterExec
 5. Enter commands
 ```
   
@@ -60,7 +60,7 @@ r              -- resume a suspended script
 
 0              -- console prints don't show status
 1              -- console prints show sent gcodes and received responses
-2              -- console prints show gcode and slice counts and various state information
+2              -- console prints show periodic gcode and slice counts and various state information
 
 ```
 
