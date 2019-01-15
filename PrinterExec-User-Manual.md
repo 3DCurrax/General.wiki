@@ -80,10 +80,11 @@ Different program status information can be displayed by console status prints.
 
 "1" selects showing gcodes that are sent to the Feynman and responses that are received from the Feynman.
 
-"2" selects showing various status information periodicaly.
+"2" selects showing various status information periodically.
 
 Here's a snapshot when a script is running, for "1"
 
+``` markdown
 >>>> M105
 <<<< ok T:-15.00 /0.00 B:-35.00 /0.00 @:0 B@:0
 >>>> M400
@@ -101,7 +102,7 @@ nak  LED driver enabled.
 <<<< ok
 PWM 0800
 STATE3  0301
-
+```
 Here's a snapshot when a script is running, for "2"
 
 ``` markdown
