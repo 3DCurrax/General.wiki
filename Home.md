@@ -1,1 +1,1 @@
-This wiki contains some software documents.
+This wiki contains user instructions and software releases.
