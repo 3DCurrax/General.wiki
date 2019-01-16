@@ -72,6 +72,16 @@ To manually send a gcode command to the feynman, enter something like "send M105
 
 Program events are logged to /opt/cprint/log/WorkLog.txt. Currently the log files isn't updated until after the program is closed, so you have to exit the program before reading it.
 
+## Special GCode Commands
+Here are some special gcode commands that PrinterExec will respond to.
+
+``` markdown
+;<Test>        -- Test point. Suspend the script here, if a suspend has been requested.
+;<State1> #n   -- Print state will be sent to the pipe client. -1,0,1,2...
+;<State2> #n   -- Print state will be sent to the pipe client. -1,0,1,2...
+;<State3> #n   -- Print state will be sent to the pipe client. -1,0,1,2...
+```
+
 ## Program Status Console Prints
 
 Different program status information can be displayed by console status prints.
