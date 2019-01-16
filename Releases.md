@@ -1,4 +1,4 @@
-# tboard_20180115.zip
+# tinkerboard image tboard_20180115.zip
 
 ## Download
 
@@ -6,9 +6,12 @@
 
 ## Release Notes
 
-   1. This should work with a 5.5” 1440x2560 lcd in landscape mode.
-   2. Script suspend/resume work.
-   3. Pipe client interface improvements.
+   1. This is a full tinkerboard image.
+   2. It is based on the latest tinkerboard debian image 2.0.8 from 10/2018
+   3. This should work with a 5.5” 1440x2560 lcd in landscape mode.
+   4. It has an updated /opt/cprint/PrinterExec
+      * Script suspend/resume work.
+      * Pipe client interface improvements.
 
 ## Installation
 
