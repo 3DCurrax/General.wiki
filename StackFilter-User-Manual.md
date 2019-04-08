@@ -21,7 +21,7 @@ Commands are typed into the program command line and followed by pressing enter.
 
 ``` markdown
 dirz           -- list zip files in the zip directory
-filtz #n       -- filter with a zip file with file number from the dirz command
+filtz #n       -- filter a zip file with file number from the dirz command
 
 e              -- exit the program
 
