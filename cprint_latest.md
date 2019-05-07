@@ -2,7 +2,7 @@
 
 ## Download
 
-   https://currax-cprint.s3.amazonaws.com/cprint_20190122.tar.gz
+   https://currax-cprint.s3.amazonaws.com/cprint.deb
 
 ## Release Notes
 
