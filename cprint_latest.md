@@ -14,3 +14,8 @@
    1. Download cprint.deb  to somewhere on the tinkerboard.
    2. Enter the following shell commands:
       * sudo dpkg -i cprint.deb
+
+## Setup IP addresses
+
+   Setup IP addresses according to the __IP Addresses__ section of 
+https://github.com/3DCurrax/General/wiki/PrinterExec-User-Manual
