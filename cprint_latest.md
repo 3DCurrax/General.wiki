@@ -13,4 +13,4 @@
 
    1. Download cprint.deb  to somewhere on the tinkerboard.
    2. Enter the following shell commands:
-      * dpkg -i cprint.deb
+      * sudo dpkg -i cprint.deb
