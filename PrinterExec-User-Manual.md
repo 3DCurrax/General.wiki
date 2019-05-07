@@ -138,89 +138,19 @@ Each row shows the following columns:
 6. Number of slices displayed.
 7. Current script state.
 
-## Named Pipe Interface
+## IP Addresses
 
-PrinterExec provides a named pipe interface that can be used by a chromium web page that runs on the touch screen.
+PrinterExec reads settings files to obtain various IP addresses.
 
-Here are the named pipes:
+Here is the IP address of the frontend user interface Electron App. PrinterExec sends command completion udp datagram messages to this IP address in response to command requests that it receives from the frontend.
+
 ``` markdown
-/opt/cprint/fifos/printer_exec_command_input_fifo      -- PrinterExec reads command strings from this named pipe.
-/opt/cprint/fifos/printer_exec_response_output_fifo    -- PrinterExec writes response strings to this named pipe.
-/opt/cprint/fifos/printer_status_output_fifo           -- PrinterExec writes periodic status strings to this named pipe.
+/opt/cprint/files/ProgramParms.txt                   FrontEndIpAddress
 ```
 
-### Commands and Responses
-PrinterExec reads commands that are written to the command fifo. It executes the commands and writes responses to the response fifo. The commands and responses are strings that are terminated with a newline (\n,10). Command strings are in a command line format "command argument1 argument2 argumant3 ..." where terms are separated by null space. Response strings are of the form "ack/nak MESSAGE".
-
-The __runzip__ command runs a script from a zip file. An __ack__ response is sent when the script starts and another __ack__ response is sent when the script completes. If there is an error in the command then a __nak__ response is sent.
+Here is the IP address of the computer that the PrintView program is running on. PrinterExec sends debug print messages to the PrintView program.
 
 ``` markdown
-command:   "runzip MyFile.zip"
-response:  "ack SCRIPT RUNNING"
-response:  "done SCRIPT COMPLETED"
-
-command:   "runzip Test101.zip22"
-response:  "nak ERROR Zip File does not exist ./zip/Test101.zip22"
-```
-The __rungcode__ command runs a script from a gcode file. An __ack__ response is sent when the script starts and another __ack__ response is sent when the script completes. If there is an error in the command then a __nak__ response is sent.
-
-``` markdown
-command:   "rungcode MyFile.gcode"
-response:  "ack SCRIPT RUNNING"
-response:  "done SCRIPT COMPLETED"
-```
-The __sendgcode__ command directly send a gcode to the Feynman. The Feynman response to the gcode is sent.
-
-``` markdown
-command:   "sendgcode M105"
-response:  "ok T:-15.00 /0.00 B:-35.00 /0.00 @:0 B@:0"
-```
-
-The __abort__ command aborts a running script.
-
-``` markdown
-command:   "abort"
-command:   "ack SCRIPT ABORTING"
-command:   "done SCRIPT COMPLETED"
-```
-
-The __suspend__ command suspends a running script at the next <Test> gcode.
-
-``` markdown
-command:   "suspend"
-command:   "ack SCRIPT SUSPENDING"
-command:   "done SCRIPT SUSPENDED"
-```
-
-The __resume__ command resumes a suspended script.
-
-``` markdown
-command:   "suspend"
-command:   "ack SCRIPT RESUMING"
-command:   "done SCRIPT RESUMED"
-```
-
-### Periodic Status
-PrinterExec periodically sends a status string that contains name value pairs of various program status variables. The string contains a concatenation of name value pairs that are enclosed in braces and succeeded by commas. The string is terminated with a newline (\n,10).
-
-The status string has the form "{name1:value1},{name2:value2},...{namen:valuen}\n".
-
-Here's an example:
-{Count:30},{RunTime:"00:00:05"},{GCodeTxCount:23},{GCodeRxCount:41},{SliceCount:3},{RunState:"running"},{FinishState:"none"},{FeynmanState:"gcode"},{PrintState1:101},{PrintState2:201},{PrintState3:301}
-
-The available name value pairs are:
-
-``` markdown
-{Count:int}             -- Count that increments with each status update.
-{RunTime:"string"}      -- Run time for the current script. HH:MM:SS.
-{GCodeTxCount:int}      -- Number of transmitted gcodes.
-{GCodeRxCount:int}      -- Number of received gcode responses.
-{SliceCount:int}        -- Number of slices displayed on the lcd.
-{RunState:"string"}     -- Script run state:none,running,suspended 
-{FinishState:"string"}  -- Script finish state:done,aborted,error 
-{FeynmanState:"string"} -- Feynman state: none,gcode
-{PrintState1:int}       -- Script state1 (from <State1> #x gcode): -1,0,1,2...
-{PrintState2:int}       -- Script state2 (from <State2> #x gcode): -1,0,1,2...
-{PrintState3:int}       -- Script state3 (from <State3> #x gcode): -1,0,1,2...
+/opt/alpha/files/RisLib/PrnPrint_Settings.txt        PrintViewRemoteIPAddress
 ```
 
