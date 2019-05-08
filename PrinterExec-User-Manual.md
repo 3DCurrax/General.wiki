@@ -151,6 +151,6 @@ Here is the IP address of the frontend user interface Electron App. PrinterExec 
 Here is the IP address of the computer that the PrintView program is running on. PrinterExec sends debug print messages to the PrintView program.
 
 ``` markdown
-/opt/alpha/files/RisLib/PrnPrint_Settings.txt        PrintViewRemoteIPAddress
+/opt/alpha/settings/PrnPrint_Settings.txt        PrintViewIP
 ```
 
