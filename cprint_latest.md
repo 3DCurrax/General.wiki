@@ -7,14 +7,14 @@
 ## Release Notes
 
    This is a the latest tinkerboard /opt/cprint release.
-   * 2019/12/06 PrinterExec processes the control commands from the Electron user interface app differently. PrinterExec sends control messages to the ip address of the sender of the first control message that it receives. This is automatic, so the ip address of the frontend doesn't have to be set in a parms file. Also, all socket code can now handle host names instead of just dot address strings.
+   * 2019/05/12 PrinterExec processes the control commands from the Electron user interface app differently. PrinterExec sends control messages to the ip address of the sender of the first control message that it receives. This is automatic, so the ip address of the frontend doesn't have to be set in a parms file. Also, all socket code can now handle host names instead of just dot address strings.
    * 2019/05/06 PrinterExec processes more control commands from the Electron prototype app.
 
 ## Installation
 
    1. WARNING: this will overwrite /etc/rc.local and ProgramParms.txt.
    2. Download cprint.deb  to somewhere on the tinkerboard.
-   2. Enter the following shell commands:
+   3. Enter the following shell commands:
       * sudo dpkg -i cprint.deb
 
 ## Edit ProgramParms.txt
