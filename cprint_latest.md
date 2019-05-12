@@ -12,7 +12,8 @@
 
 ## Installation
 
-   1. Download cprint.deb  to somewhere on the tinkerboard.
+   1. WARNING: this will overwrite /etc/rc.local and ProgramParms.txt.
+   2. Download cprint.deb  to somewhere on the tinkerboard.
    2. Enter the following shell commands:
       * sudo dpkg -i cprint.deb
 
