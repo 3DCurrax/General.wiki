@@ -1,13 +1,15 @@
 # tinkerboard cprint latest release cprint.deb
 
+## Latest Release 2019/05/14
+
 ## Download
 
    https://currax-cprint.s3.amazonaws.com/cprint.deb
 
 ## Release Notes
 
-This is the latest tinkerboard /opt/cprint release. It's also easier to set the print view host name.
-   * 2019/05/14 PrinterExec has increased error handling for bad host names.
+This is the latest tinkerboard /opt/cprint release.
+   * 2019/05/14 PrinterExec has increased error handling for bad host names. It's also easier to set the print view host name.
    * 2019/05/12 PrinterExec processes the control commands from the Electron user interface app differently. PrinterExec sends control messages to the ip address of the sender of the first control message that it receives. This is automatic, so the ip address of the frontend doesn't have to be set in a parms file. Also, all socket code can now handle host names instead of just dot address strings.
    * 2019/05/06 PrinterExec processes more control commands from the Electron prototype app.
 
@@ -15,7 +17,9 @@ This is the latest tinkerboard /opt/cprint release. It's also easier to set the 
 
    1. WARNING: this will overwrite /etc/rc.local and ProgramParms.txt.
    2. Download cprint.deb  to somewhere on the tinkerboard.
-   3. Enter the following shell commands:
+   3. Enter the following shell commands to list the files that will be installed:
+      * dpkg -c cprint.deb
+   3. Enter the following shell commands to install:
       * sudo dpkg -i cprint.deb
 
 ## Edit ProgramParms.txt
@@ -24,7 +28,7 @@ This is the latest tinkerboard /opt/cprint release. It's also easier to set the 
 
 Edit the thread enable flags in ProgramParms.txt to reflect if you have a feynman or an lcd connected to your tinker board. The defaults are for an operational system with the feynman and lcd connected.
 
-Edit the PrintView parms if you want to enable debug prints for the frontend/backend communications.
+Edit the PrintView parms if you want to enable debug prints for the frontend/backend communications. The default is for disabled.
 
 ## Setup host names
 
