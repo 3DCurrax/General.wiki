@@ -6,7 +6,8 @@
 
 ## Release Notes
 
-   This is a the latest tinkerboard /opt/cprint release.
+This is the latest tinkerboard /opt/cprint release. It's also easier to set the print view host name.
+   * 2019/05/14 PrinterExec has increased error handling for bad host names.
    * 2019/05/12 PrinterExec processes the control commands from the Electron user interface app differently. PrinterExec sends control messages to the ip address of the sender of the first control message that it receives. This is automatic, so the ip address of the frontend doesn't have to be set in a parms file. Also, all socket code can now handle host names instead of just dot address strings.
    * 2019/05/06 PrinterExec processes more control commands from the Electron prototype app.
 
@@ -19,19 +20,15 @@
 
 ## Edit ProgramParms.txt
 
-Edit the thread enable flags in ProgramParms.txt to reflect if you have a feynman or an lcd connected to your tinker board. The defaults are for an operational system with the feynman and lcd connected.
-
 /opt/cprint/files/ProgramParms.txt
 
-## Setup IP addresses
+Edit the thread enable flags in ProgramParms.txt to reflect if you have a feynman or an lcd connected to your tinker board. The defaults are for an operational system with the feynman and lcd connected.
 
-Edit the IP address of the computer that the PrintView program is running on. PrinterExec sends debug print messages to the PrintView program. Add the hostname or the dot address string.
-
-/opt/alpha/settings/PrnPrint_Settings.txt        PrintViewIP
+Edit the PrintView parms if you want to enable debug prints for the frontend/backend communications.
 
 ## Setup host names
 
-Edit the hostname so that it is unique. The default right now is tboard_2.
+Edit the tinker board hostname so that it is unique. The default right now is tboard_2.
 
 sudo nano /etc/hostname
 
