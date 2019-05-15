@@ -32,9 +32,10 @@ Edit the PrintView parms if you want to enable debug prints for the frontend/bac
 
 ## Setup host names
 
-Edit the tinker board hostname so that it is unique. The default right now is tboard_2.
+Change the tinker board hostname so that it is unique. The default right now is tboard_2. Edit the following two files and replace tboard_2 with a new host name.
 
 sudo nano /etc/hostname
+sudo nano /etc/hosts
 
 ## Reboot
 
