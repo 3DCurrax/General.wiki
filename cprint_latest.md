@@ -1,6 +1,6 @@
 # tinkerboard cprint latest release cprint.deb
 
-## Latest Release 2019/05/19
+## Latest Release 2019/05/22
 
 ## Download
 
@@ -9,6 +9,7 @@
 ## Release Notes
 
 This is the latest tinkerboard /opt/cprint release.
+   * 2019/05/22 PrinterExec has a reworked script execution logic. GCode script files are now run when zip script files are not running or suspended. 
    * 2019/05/19 PrinterExec has an improved message communications with the touch screen app. The isochronous thread sends a binary message that contains frame buffer of simulated sample times and values. Also, some of the json control messages have changed.
    * 2019/05/14 PrinterExec has better error handling for bad host names. It's also easier to set the print view host name.
    * 2019/05/12 PrinterExec processes the control commands from the Electron user interface app differently. PrinterExec sends control messages to the ip address of the sender of the first control message that it receives. This is automatic, so the ip address of the frontend doesn't have to be set in a parms file. Also, all socket code can now handle host names instead of just dot address strings.
