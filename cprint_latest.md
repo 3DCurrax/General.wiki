@@ -1,6 +1,6 @@
 # tinkerboard cprint latest release cprint.deb
 
-## Latest Release 2019/05/29
+## Latest Release 2019/06/03
 
 ## Download
 
@@ -9,6 +9,7 @@
 ## Release Notes
 
 This is the latest tinkerboard /opt/cprint release.
+   * 2019/06/03 PrinterExec has a new isoch binary message format. The Dev_Touchscreen branch "develop" is consistent with it. 
    * 2019/05/29 PrinterExec has the force sensor thread working and sending isochronous messages to the user interface prototype for a real time graph. 
    * 2019/05/22 PrinterExec has a reworked script execution logic. GCode script files are now run when zip script files are not running or suspended. 
    * 2019/05/19 PrinterExec has an improved message communications with the touch screen app. The isochronous thread sends a binary message that contains frame buffer of simulated sample times and values. Also, some of the json control messages have changed.
