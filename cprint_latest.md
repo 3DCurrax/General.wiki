@@ -9,6 +9,7 @@
 ## Release Notes
 
 This is the latest tinkerboard /opt/cprint release.
+   * 2019/06/10 PrinterExec will send Slice messages even if the lcd is disabled. 
    * 2019/06/09 PrinterExec has a new json message format. The Dev_Touchscreen branch "master" is consistent with it. 
    * 2019/06/03 PrinterExec has a new isoch binary message format. The Dev_Touchscreen branch "develop" is consistent with it. 
    * 2019/05/29 PrinterExec has the force sensor thread working and sending isochronous messages to the user interface prototype for a real time graph. 
