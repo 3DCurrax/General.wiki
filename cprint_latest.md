@@ -9,6 +9,7 @@
 ## Release Notes
 
 This is the latest tinkerboard /opt/cprint release.
+   * 2019/06/17 PrinterExec has metadata capabilities.
    * 2019/06/11 Session test program performs metadata file and directory services. PrinterExec not changed.
    * 2019/06/10 PrinterExec will send Slice messages even if the lcd is disabled. 
    * 2019/06/09 PrinterExec has a new json message format. The Dev_Touchscreen branch "master" is consistent with it. 
