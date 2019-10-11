@@ -1,6 +1,6 @@
 # tinkerboard cprint latest release cprint.deb
 
-## Latest Release 2019/06/27
+## Latest Release 2019/10/10
 
 ## Download
 
@@ -9,6 +9,7 @@
 ## Release Notes
 
 This is the latest tinkerboard /opt/cprint release.
+   * 2019/10/10 cprint can do lcd images from .snip files. See testimage.snip and /opt/cprint/image.
    * 2019/06/27 cprint has some minor changes related to json messages.
    * 2019/06/19 PrinterExec has been renamed to cprint. the send command now uses the temp snippet file.
    * 2019/06/18 PrinterExec has metadata better capabilities.
