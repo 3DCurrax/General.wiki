@@ -27,7 +27,7 @@ This is the latest tinkerboard /opt/cprint release.
 
 ## Installation
 
-   1. WARNING: this will overwrite /etc/rc.local and ProgramParms.txt.
+   1. WARNING: this will overwrite /etc/rc.local and /opt/cprint.
    2. Download cprint.deb  to somewhere on the tinkerboard.
    3. Enter the following shell commands to list the files that will be installed:
       * dpkg -c cprint.deb
